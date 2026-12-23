@@ -7,7 +7,7 @@ Proyecto de portafolio hecho con React Native, Expo y TypeScript. Interfaz en es
 ## Ejecutar
 
 ```powershell
-cd C:\Users\kevin\Repositories\rn-bloom-habits
+cd rn-bloom-habits
 npm install
 npm start
 ```
@@ -33,3 +33,18 @@ Interactúa con las acciones principales, recarga y comprueba que los datos se c
 ## Alcance
 
 Demo local sin autenticación, sincronización ni backend. Los datos permanecen en este dispositivo. Los recursos gráficos del producto se dibujan con Views nativas.
+
+## Arquitectura del propietario
+
+Esta demo sigue la estructura de frontend de `megaphone-react-native`: pantallas por funcionalidad, componentes reutilizables, hooks, servicios, contratos individuales y configuración. `App.tsx` solo compone providers y un límite `React.lazy`; no contiene lógica de negocio.
+
+Consulta [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Las reglas también están en [AGENTS.md](AGENTS.md), y `npm run architecture:check` evita volver al scaffold monolítico. `npm run docs:check` comprueba la presencia de documentación en declaraciones públicas; no sustituye la revisión semántica del TSDoc.
+
+```bash
+npm run check
+npm run format:check
+npm run export:native
+npm run export:web
+```
+
+La pantalla se evalúa mediante un import dinámico a nivel de módulo. Las funcionalidades con diálogos opcionales cargan esos módulos al abrirlos. La carga diferida no acredita una reducción de tamaño o tiempos en builds nativos de release; esas cifras requieren medición en dispositivo.
